@@ -1,0 +1,31 @@
+# Overclocking stability profile
+# The patterns that find marginal timings, voltages and fabric/controller
+# settings fastest, followed by address and disturbance checks. Run it after
+# every change; use anta777-extreme for the final sign-off.
+
+[run]
+duration = 1800      # Minimum run time in seconds (30 minutes); passes repeat until reached
+passes = 1           # Minimum number of passes over the pattern list
+threads = 0          # 0 = every logical CPU (pinned, rotated each pass)
+stop_on_error = true # Stop at the first error: one is enough to reject a setting
+
+[memory]
+size = "85%"         # Leave some room for the OS
+hugepages = true
+lock = true
+
+[patterns]
+# pattern = weight. Higher weights run earlier in each pass; 0 disables a pattern.
+moving-inversions-random = 7
+random = 6
+modulo-20 = 5
+block-move = 4
+march-c- = 3
+aoa = 2
+row-stress = 1
+bit-fade = 0         # Raise to include refresh/retention testing (adds 2 x 60 s idle)
+
+[patterns.custom]
+# Optional user pattern file (see `dimmscope plugins check`); path is relative to this file
+enabled = false
+path = ""

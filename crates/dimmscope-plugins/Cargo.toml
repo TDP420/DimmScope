@@ -1,0 +1,19 @@
+[package]
+name = "dimmscope-plugins"
+description = "Extra and user-defined (TOML) memory test patterns for DimmScope"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+dimmscope-core = { workspace = true, features = ["std"] }
+serde = { workspace = true, features = ["std"] }
+toml.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

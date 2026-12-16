@@ -1,0 +1,39 @@
+# anta777-Extreme-equivalent configuration
+# A comprehensive, long-running memory validation profile.
+# Designed for extreme overclocking validation and overnight runs.
+
+[run]
+duration = 3600      # Minimum run time in seconds (1 hour); passes repeat until reached
+passes = 5           # Minimum number of passes over the pattern list
+threads = 0          # 0 = every logical CPU (pinned, rotated each pass)
+stop_on_error = true # Halt on first detected error
+
+[memory]
+size = "0"           # 0 = 90% of currently available memory (or e.g. "75%")
+hugepages = true     # Use hugepages when available
+lock = true          # Lock memory to prevent swapping
+
+[patterns]
+# pattern = weight. Higher weights run earlier in each pass; 0 disables a pattern.
+march-c = 5
+march-c- = 5
+march-lr = 3
+march-sr = 3
+walking-ones = 3
+walking-zeros = 3
+checkerboard = 3
+aoa = 2
+block-move = 2
+random = 3
+butterfly = 2
+moving-inversions = 3
+moving-inversions-random = 5
+modulo-20 = 4
+solid-bits = 2
+row-stress = 3
+bit-fade = 1
+
+[patterns.custom]
+# Optional user pattern file (see `dimmscope plugins check`); path is relative to this file
+enabled = false
+path = ""

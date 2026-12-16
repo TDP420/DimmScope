@@ -1,0 +1,38 @@
+# Karhu-equivalent configuration
+# Thorough pattern coverage with emphasis on march variants and
+# address-based fault detection. Suitable for production validation.
+
+[run]
+duration = 600   # Minimum run time in seconds (10 minutes); passes repeat until reached
+passes = 3           # Minimum number of passes over the pattern list
+threads = 0          # 0 = every logical CPU (pinned, rotated each pass)
+stop_on_error = true # Halt on first detected error
+
+[memory]
+size = "2G"          # Memory size to test
+hugepages = true     # Use hugepages when available
+lock = true          # Lock memory to prevent swapping
+
+[patterns]
+# pattern = weight. Higher weights run earlier in each pass; 0 disables a pattern.
+march-c = 5
+march-c- = 5
+march-lr = 4
+march-sr = 4
+walking-ones = 3
+walking-zeros = 3
+checkerboard = 3
+aoa = 3
+block-move = 2
+random = 3
+butterfly = 2
+moving-inversions = 3
+moving-inversions-random = 4
+modulo-20 = 3
+solid-bits = 2
+row-stress = 2
+
+[patterns.custom]
+# Optional user pattern file (see `dimmscope plugins check`); path is relative to this file
+enabled = false
+path = ""

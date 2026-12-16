@@ -1,0 +1,23 @@
+[package]
+name = "dimmscope-adaptive"
+description = "Adaptive pattern selection for DimmScope: local SQLite run history and a UCB1 bandit"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+dimmscope-core = { workspace = true, features = ["std"] }
+dimmscope-platform.workspace = true
+serde = { workspace = true, features = ["std"] }
+serde_json.workspace = true
+chrono.workspace = true
+rusqlite.workspace = true
+sysinfo.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

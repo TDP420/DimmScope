@@ -1,0 +1,21 @@
+[package]
+name = "dimmscope-distributed"
+description = "Multi-worker DimmScope runs: isolated workers with separate allocations, aggregated results"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+dimmscope-core = { workspace = true, features = ["std"] }
+dimmscope-platform.workspace = true
+serde = { workspace = true, features = ["std"] }
+thiserror.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

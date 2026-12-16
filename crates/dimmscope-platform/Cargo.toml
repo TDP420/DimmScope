@@ -1,0 +1,26 @@
+[package]
+name = "dimmscope-platform"
+description = "OS abstraction for DimmScope: page allocation, locking, hugepages, DIMM info, sensors"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+dimmscope-core = { workspace = true, features = ["std"] }
+serde = { workspace = true, features = ["std"] }
+sysinfo.workspace = true
+chrono.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+libc.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, features = ["Win32_System_SystemInformation", "Win32_System_EventLog"] }
+
+[dev-dependencies]
+serde_json.workspace = true

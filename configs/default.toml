@@ -1,0 +1,27 @@
+# Default test configuration for DimmScope
+# Balanced profile suitable for general-purpose memory validation.
+
+[run]
+duration = 300   # Minimum run time in seconds (5 minutes); passes repeat until reached
+passes = 2           # Minimum number of passes over the pattern list
+threads = 0          # 0 = every logical CPU (pinned, rotated each pass)
+stop_on_error = true # Halt on first detected error
+
+[memory]
+size = "1G"          # Memory size to test (e.g., 1G, 512M, 2G)
+hugepages = true     # Use hugepages when available
+lock = true          # Lock memory to prevent swapping
+
+[patterns]
+# pattern = weight. Higher weights run earlier in each pass; 0 disables a pattern.
+march-c- = 5
+march-c = 3
+checkerboard = 2
+random = 2
+walking-ones = 1
+walking-zeros = 1
+
+[patterns.custom]
+# Optional user pattern file (see `dimmscope plugins check`); path is relative to this file
+enabled = false
+path = ""

@@ -1,0 +1,17 @@
+# Example user-defined pattern for DimmScope.
+#
+#   dimmscope plugins check configs/plugins/example-stripes.toml
+#   dimmscope run --size 256M --plugin configs/plugins/example-stripes.toml
+#
+# `values` are written cyclically across the buffer and verified, then the
+# same is done with their bitwise complements. Values may be non-negative
+# integers or strings in decimal, 0x hex or 0b binary.
+name = "stripes"
+description = "Byte and half-word stripes"
+version = "1.0.0"
+values = [
+    "0xFFFF_0000_FFFF_0000",
+    "0x00FF_00FF_00FF_00FF",
+    "0xF0F0_F0F0_F0F0_F0F0",
+    "0xCCCC_CCCC_CCCC_CCCC",
+]

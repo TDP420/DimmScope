@@ -1,0 +1,25 @@
+[package]
+name = "dimmscope-core"
+description = "Core memory test algorithms and fault classification for DimmScope (no I/O, no_std capable)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+serde = { workspace = true, features = ["alloc"] }
+num_cpus = { workspace = true, optional = true }
+
+[features]
+default = ["std"]
+# `std` enables multi-threaded execution and wall-clock timing.
+# Disable it (default-features = false) for no_std + alloc targets such as UEFI.
+std = ["dep:num_cpus", "serde/std"]
+
+[dev-dependencies]
+proptest.workspace = true
+serde_json.workspace = true

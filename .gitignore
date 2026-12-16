@@ -1,0 +1,22 @@
+# Build output
+/target/
+/fuzz/target/
+/fuzz/corpus/
+/fuzz/artifacts/
+/fuzz/Cargo.lock
+
+# Generated reports and local databases
+*.db
+dimmscope-report*.html
+dimmscope-report*.json
+dimmscope-report*.txt
+
+# Editor / OS files
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Local Claude Code settings
+.claude/settings.local.json

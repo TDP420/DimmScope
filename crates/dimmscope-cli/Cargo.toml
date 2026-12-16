@@ -1,0 +1,40 @@
+[package]
+name = "dimmscope-cli"
+description = "Command-line interface for the DimmScope memory tester"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[lib]
+name = "dimmscope_cli"
+path = "src/lib.rs"
+
+[[bin]]
+name = "dimmscope"
+path = "src/main.rs"
+
+[dependencies]
+dimmscope-core = { workspace = true, features = ["std"] }
+dimmscope-platform.workspace = true
+dimmscope-report.workspace = true
+dimmscope-adaptive.workspace = true
+dimmscope-distributed.workspace = true
+dimmscope-cloud.workspace = true
+dimmscope-plugins.workspace = true
+clap.workspace = true
+serde = { workspace = true, features = ["std"] }
+serde_json.workspace = true
+toml.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+sysinfo.workspace = true
+chrono.workspace = true
+ctrlc = "3.4"
+
+[dev-dependencies]
+tempfile.workspace = true

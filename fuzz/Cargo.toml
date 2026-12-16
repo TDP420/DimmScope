@@ -1,0 +1,32 @@
+[package]
+name = "dimmscope-fuzz"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+# Standalone workspace so the nightly-only fuzz build never affects the main one.
+[workspace]
+
+[dependencies]
+libfuzzer-sys = "0.4"
+dimmscope-cli = { path = "../crates/dimmscope-cli" }
+dimmscope-plugins = { path = "../crates/dimmscope-plugins" }
+dimmscope-core = { path = "../crates/dimmscope-core" }
+dimmscope-report = { path = "../crates/dimmscope-report" }
+
+[[bin]]
+name = "fuzz_config_parser"
+path = "fuzz_targets/fuzz_config_parser.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "fuzz_firmware_tables"
+path = "fuzz_targets/fuzz_firmware_tables.rs"
+test = false
+doc = false
+bench = false

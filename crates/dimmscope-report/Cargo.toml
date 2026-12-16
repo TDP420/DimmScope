@@ -1,0 +1,20 @@
+[package]
+name = "dimmscope-report"
+description = "JSON, text and HTML report generation for DimmScope"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+dimmscope-core = { workspace = true, features = ["std"] }
+dimmscope-platform.workspace = true
+serde = { workspace = true, features = ["std"] }
+serde_json.workspace = true
+chrono.workspace = true
+sysinfo.workspace = true
+num_cpus.workspace = true

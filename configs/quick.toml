@@ -1,0 +1,26 @@
+# Quick configuration - 2-minute smoke test
+# Fast pattern selection for rapid hardware validation.
+
+[run]
+duration = 120       # Minimum run time in seconds (2 minutes); passes repeat until reached
+passes = 1           # Minimum number of passes over the pattern list
+threads = 0          # 0 = every logical CPU (pinned, rotated each pass)
+stop_on_error = true # Halt on first detected error
+
+[memory]
+size = "1G"          # Memory size to test
+hugepages = false    # Hugepages disabled for faster startup
+lock = true          # Lock memory to prevent swapping
+
+[patterns]
+# pattern = weight. Higher weights run earlier in each pass; 0 disables a pattern.
+march-c- = 5
+walking-ones = 3
+walking-zeros = 3
+checkerboard = 2
+random = 2
+
+[patterns.custom]
+# Optional user pattern file (see `dimmscope plugins check`); path is relative to this file
+enabled = false
+path = ""

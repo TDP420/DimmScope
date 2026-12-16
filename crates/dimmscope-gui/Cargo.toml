@@ -1,0 +1,24 @@
+[package]
+name = "dimmscope-gui"
+description = "egui desktop front end for DimmScope"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[[bin]]
+name = "dimmscope-gui"
+path = "src/main.rs"
+
+[dependencies]
+eframe.workspace = true
+egui.workspace = true
+dimmscope-core = { workspace = true, features = ["std"] }
+dimmscope-platform.workspace = true
+dimmscope-adaptive.workspace = true
+dimmscope-report.workspace = true
+chrono.workspace = true
