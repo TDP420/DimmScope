@@ -477,7 +477,7 @@ impl eframe::App for DimmScopeApp {
                     .show(ui, |ui| {
                         ui.label("Patterns");
                         ui.horizontal(|ui| {
-                            egui::ComboBox::from_id_source("pattern")
+                            egui::ComboBox::from_id_salt("pattern")
                                 .selected_text(pattern_label(&self.settings.pattern))
                                 .show_ui(ui, |ui| {
                                     for id in [OVERCLOCK_PRESET, ALL_PATTERNS]
@@ -501,28 +501,26 @@ impl eframe::App for DimmScopeApp {
                         ui.label("Memory (MiB)");
                         ui.add(
                             egui::DragValue::new(&mut self.settings.size_mib)
-                                .clamp_range(1..=1_048_576)
+                                .range(1..=1_048_576)
                                 .speed(16),
                         );
                         ui.end_row();
 
                         ui.label("Threads");
-                        ui.add(
-                            egui::DragValue::new(&mut self.settings.threads).clamp_range(1..=1024),
-                        );
+                        ui.add(egui::DragValue::new(&mut self.settings.threads).range(1..=1024));
                         ui.end_row();
 
                         ui.label("Run for at least");
                         ui.horizontal(|ui| {
                             ui.add(
                                 egui::DragValue::new(&mut self.settings.passes)
-                                    .clamp_range(1..=1000)
+                                    .range(1..=1000)
                                     .suffix(" pass(es)"),
                             );
                             ui.label("and");
                             ui.add(
                                 egui::DragValue::new(&mut self.settings.duration_min)
-                                    .clamp_range(0..=43_200)
+                                    .range(0..=43_200)
                                     .suffix(" min"),
                             );
                         });
@@ -539,7 +537,7 @@ impl eframe::App for DimmScopeApp {
                             ui.label("Bit fade wait");
                             ui.add(
                                 egui::DragValue::new(&mut self.settings.bit_fade_secs)
-                                    .clamp_range(0..=3600)
+                                    .range(0..=3600)
                                     .suffix(" s"),
                             );
                         });

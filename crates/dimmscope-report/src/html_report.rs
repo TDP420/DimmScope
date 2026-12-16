@@ -188,12 +188,8 @@ pub fn generate_html_report(report: &Report) -> String {
                 )?;
             }
             writeln!(out, "</div><div class=\"bitaxis\">")?;
-            for lane in 0..8 {
-                writeln!(
-                    out,
-                    "<span>lane {lane} ({})</span>",
-                    analysis.byte_lane_errors[lane]
-                )?;
+            for (lane, count) in analysis.byte_lane_errors.iter().enumerate().take(8) {
+                writeln!(out, "<span>lane {lane} ({count})</span>")?;
             }
             writeln!(out, "</div>")?;
             writeln!(

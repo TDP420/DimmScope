@@ -108,7 +108,7 @@ See [docs/roadmap.md](docs/roadmap.md).
 
 ## Building
 
-Requires Rust **1.88+** ([rustup](https://rustup.rs)).
+Requires Rust **1.89+** ([rustup](https://rustup.rs)).
 
 ```bash
 cargo build --release              # CLI + GUI  -> target/release/dimmscope, dimmscope-gui

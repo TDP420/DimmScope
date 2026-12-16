@@ -14,6 +14,6 @@ fn main() -> eframe::Result<()> {
     eframe::run_native(
         "DimmScope",
         options,
-        Box::new(|cc| Box::new(dimmscope_gui::DimmScopeApp::new(cc))),
+        Box::new(|cc| Ok(Box::new(dimmscope_gui::DimmScopeApp::new(cc)))),
     )
 }
