@@ -287,7 +287,7 @@ pub fn execute(settings: GuiSettings, state: Arc<Mutex<RunState>>, cancel: Arc<A
             for p in &result.pattern_results {
                 let _ = db.store_run(&dimmscope_adaptive::RunRecord {
                     id: None,
-                    timestamp: chrono::Utc::now(),
+                    timestamp: jiff::Timestamp::now(),
                     hardware_signature: sig.clone(),
                     pattern_name: settings.pattern.clone(),
                     passed: p.passed,
@@ -403,7 +403,7 @@ impl DimmScopeApp {
         let Some(report) = report else { return };
         let name = format!(
             "dimmscope-report-{}.{ext}",
-            report.timestamp.format("%Y%m%d-%H%M%S")
+            report.timestamp.strftime("%Y%m%d-%H%M%S")
         );
         let path = std::env::current_dir().unwrap_or_default().join(name);
         self.export_message = Some(

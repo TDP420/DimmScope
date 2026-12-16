@@ -11,9 +11,9 @@
 
 #![warn(missing_docs)]
 
-use chrono::{DateTime, Utc};
 use dimmscope_core::{analyze, Analysis, AnalysisContext, TestRunResult};
 use dimmscope_platform::{DimmInfo, HwErrorReport, SensorReading};
+use jiff::Timestamp;
 use serde::{Deserialize, Serialize};
 use std::str::FromStr;
 
@@ -116,7 +116,7 @@ pub struct Report {
     /// DimmScope version that produced the report.
     pub dimmscope_version: String,
     /// When the report was created.
-    pub timestamp: DateTime<Utc>,
+    pub timestamp: Timestamp,
     /// Host information.
     pub host: HostInfo,
     /// Run settings.
@@ -149,7 +149,7 @@ impl Report {
         let mut report = Self {
             schema_version: REPORT_SCHEMA_VERSION,
             dimmscope_version: env!("CARGO_PKG_VERSION").to_string(),
-            timestamp: Utc::now(),
+            timestamp: Timestamp::now(),
             host,
             settings,
             warnings,
@@ -340,6 +340,24 @@ pub(crate) mod tests {
         assert_eq!(back, r);
         assert!(json.contains("\"schema_version\": 2"));
         assert!(json.contains("\"verdict\": \"fail\""));
+    }
+
+    #[test]
+    fn timestamps_from_all_writers_load() {
+        // UEFI app (whole seconds), chrono-era desktop reports (nanoseconds,
+        // `Z`), and an explicit `+00:00` offset.
+        for ts in [
+            "2026-12-15T10:20:30Z",
+            "2026-12-16T16:11:03.480401400Z",
+            "2026-12-16T16:11:03.480401400+00:00",
+        ] {
+            let mut v: serde_json::Value =
+                serde_json::from_str(&generate_json_report(&sample(true))).unwrap();
+            v["timestamp"] = ts.into();
+            let r = Report::from_json(&v.to_string()).unwrap();
+            let shown = r.timestamp.strftime("%Y-%m-%d %H:%M:%S").to_string();
+            assert_eq!(shown, ts[..19].replace('T', " "), "{ts}");
+        }
     }
 
     #[test]

@@ -15,7 +15,7 @@ dimmscope-core = { workspace = true, features = ["std"] }
 dimmscope-platform.workspace = true
 serde = { workspace = true, features = ["std"] }
 serde_json.workspace = true
-chrono.workspace = true
+jiff.workspace = true
 rusqlite.workspace = true
 sysinfo.workspace = true
 

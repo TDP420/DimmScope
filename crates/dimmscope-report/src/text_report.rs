@@ -76,7 +76,7 @@ pub fn generate_text_report(report: &Report) -> String {
             "Memory:       {}",
             format_bytes(r.memory_size_bytes as u64)
         )?;
-        writeln!(out, "Timestamp:    {}", report.timestamp.to_rfc3339())?;
+        writeln!(out, "Timestamp:    {}", report.timestamp)?;
         writeln!(out, "Version:      dimmscope {}", report.dimmscope_version)?;
         writeln!(out)?;
 

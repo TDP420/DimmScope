@@ -21,4 +21,4 @@ dimmscope-core = { workspace = true, features = ["std"] }
 dimmscope-platform.workspace = true
 dimmscope-adaptive.workspace = true
 dimmscope-report.workspace = true
-chrono.workspace = true
+jiff.workspace = true

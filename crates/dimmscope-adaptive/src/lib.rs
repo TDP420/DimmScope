@@ -4,9 +4,9 @@
 //! to prioritize memory test patterns that historically produce errors on
 //! specific hardware. All logic is local — no cloud dependency.
 
-use chrono::{DateTime, Utc};
 use dimmscope_core::errors::DimmScopeError;
 use dimmscope_platform::read_spd;
+use jiff::Timestamp;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
@@ -108,7 +108,7 @@ pub struct RunRecord {
     /// Unique run ID.
     pub id: Option<i64>,
     /// Timestamp of the run.
-    pub timestamp: DateTime<Utc>,
+    pub timestamp: Timestamp,
     /// Hardware signature for this run.
     pub hardware_signature: HardwareSignature,
     /// Test pattern used.
@@ -271,7 +271,7 @@ impl AdaptiveDatabase {
                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)
             "#,
                 rusqlite::params![
-                    record.timestamp.to_rfc3339(),
+                    record.timestamp.to_string(),
                     record.hardware_signature.cpu_model,
                     record.hardware_signature.dimm_spd_hash,
                     record.hardware_signature.memory_mts,
@@ -339,8 +339,8 @@ impl AdaptiveDatabase {
                 duration_ms,
                 config_hash,
             ) = row.map_err(|e| DimmScopeError::ConfigError(e.to_string()))?;
-            let timestamp = DateTime::parse_from_rfc3339(&timestamp_str)
-                .map(|dt| dt.with_timezone(&Utc))
+            let timestamp = timestamp_str
+                .parse::<Timestamp>()
                 .map_err(|e| DimmScopeError::ConfigError(e.to_string()))?;
             records.push(RunRecord {
                 id,
@@ -439,6 +439,32 @@ mod tests {
     }
 
     #[test]
+    fn test_chrono_era_rows_still_load() {
+        let file = NamedTempFile::new().unwrap();
+        let db = AdaptiveDatabase::open(file.path()).unwrap();
+        db.conn
+            .execute(
+                "INSERT INTO run_records (timestamp, cpu_model, dimm_spd_hash, memory_mts, \
+                 pattern_name, passed, total_errors, duration_ms, config_hash) \
+                 VALUES ('2026-12-16T16:11:03.480401400+00:00', 'Old CPU', 'h', 3200, \
+                 'march-c-', 1, 0, 1000, 'c')",
+                [],
+            )
+            .unwrap();
+        let sig = HardwareSignature {
+            cpu_model: "Old CPU".to_string(),
+            dimm_spd_hash: "h".to_string(),
+            memory_mts: 3200,
+        };
+        let history = db.load_history(&sig).unwrap();
+        assert_eq!(history.len(), 1);
+        assert_eq!(
+            history[0].timestamp,
+            "2026-12-16T16:11:03.4804014Z".parse::<Timestamp>().unwrap()
+        );
+    }
+
+    #[test]
     fn test_database_roundtrip() {
         let file = NamedTempFile::new().unwrap();
         let mut db = AdaptiveDatabase::open(file.path()).unwrap();
@@ -451,7 +477,7 @@ mod tests {
 
         let record = RunRecord {
             id: None,
-            timestamp: Utc::now(),
+            timestamp: Timestamp::now(),
             hardware_signature: sig.clone(),
             pattern_name: "march-c-".to_string(),
             passed: true,

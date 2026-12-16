@@ -673,7 +673,7 @@ fn run_command(args: RunArgs) -> Result<Outcome, DimmScopeError> {
         for (i, summary) in result.pattern_results.iter().enumerate() {
             let record = dimmscope_adaptive::RunRecord {
                 id: None,
-                timestamp: chrono::Utc::now(),
+                timestamp: jiff::Timestamp::now(),
                 hardware_signature: signature.clone(),
                 pattern_name: plan_ids[i % plan_ids.len()].clone(),
                 passed: summary.passed,

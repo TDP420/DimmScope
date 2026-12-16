@@ -76,7 +76,7 @@ impl HwErrorReport {
 #[derive(Debug, Clone)]
 pub struct HwErrorMonitor {
     #[cfg_attr(not(windows), allow(dead_code))]
-    started: chrono::DateTime<chrono::Utc>,
+    started: jiff::Timestamp,
     #[cfg(target_os = "linux")]
     baseline: Vec<linux::Counter>,
 }
@@ -85,7 +85,7 @@ impl HwErrorMonitor {
     /// Start monitoring now.
     pub fn start() -> Self {
         Self {
-            started: chrono::Utc::now(),
+            started: jiff::Timestamp::now(),
             #[cfg(target_os = "linux")]
             baseline: linux::read_counters(),
         }
@@ -93,7 +93,7 @@ impl HwErrorMonitor {
 
     /// Start monitoring from an earlier point in time (Windows looks back
     /// in the event log; Linux counters always start now).
-    pub fn since(started: chrono::DateTime<chrono::Utc>) -> Self {
+    pub fn since(started: jiff::Timestamp) -> Self {
         let mut monitor = Self::start();
         monitor.started = started;
         monitor
@@ -147,13 +147,19 @@ mod windows {
         }
     }
 
-    pub fn poll(started: chrono::DateTime<chrono::Utc>) -> HwErrorReport {
+    /// UTC time as the event log's `SystemTime` attribute writes it,
+    /// e.g. `2026-01-02T03:04:05.123Z`.
+    pub(super) fn event_log_time(t: jiff::Timestamp) -> String {
+        t.strftime("%Y-%m-%dT%H:%M:%S%.3fZ").to_string()
+    }
+
+    pub fn poll(started: jiff::Timestamp) -> HwErrorReport {
         let mut report = HwErrorReport {
             monitored: true,
             source: "Windows event log (WHEA-Logger)".into(),
             ..HwErrorReport::default()
         };
-        let since = started.format("%Y-%m-%dT%H:%M:%S%.3fZ");
+        let since = event_log_time(started);
         let query = format!(
             "*[System[Provider[@Name='Microsoft-Windows-WHEA-Logger'] and \
              TimeCreated[@SystemTime>='{since}']]]"
@@ -418,7 +424,7 @@ mod linux {
                 .into();
             return report;
         }
-        let now = chrono::Utc::now().to_rfc3339();
+        let now = jiff::Timestamp::now().to_string();
         for c in baseline {
             let ce = read_u64(&c.path.join(c.ce_file)).unwrap_or(c.ce);
             let ue = read_u64(&c.path.join(c.ue_file)).unwrap_or(c.ue);
@@ -464,9 +470,18 @@ mod tests {
 
     #[cfg(windows)]
     #[test]
+    fn event_log_time_format() {
+        let t: jiff::Timestamp = "2026-01-02T03:04:05.123456789Z".parse().unwrap();
+        assert_eq!(windows::event_log_time(t), "2026-01-02T03:04:05.123Z");
+        let t: jiff::Timestamp = "2026-01-02T03:04:05Z".parse().unwrap();
+        assert_eq!(windows::event_log_time(t), "2026-01-02T03:04:05.000Z");
+    }
+
+    #[cfg(windows)]
+    #[test]
     fn reads_event_log_history() {
         // Looks back a year: must not error even if there are many events.
-        let since = chrono::Utc::now() - chrono::Duration::days(365);
+        let since = jiff::Timestamp::now() - jiff::SignedDuration::from_hours(365 * 24);
         let r = HwErrorMonitor::since(since).poll();
         assert!(r.monitored, "{}", r.note);
     }
