@@ -953,7 +953,7 @@ checksum = "f27ae1dd37df86211c42e150270f82743308803d90a6f6e6651cd730d5e1732f"
 
 [[package]]
 name = "dimmscope-adaptive"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "dimmscope-core",
  "dimmscope-platform",
@@ -967,7 +967,7 @@ dependencies = [
 
 [[package]]
 name = "dimmscope-boot"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "dimmscope-core",
  "linked_list_allocator",
@@ -978,7 +978,7 @@ dependencies = [
 
 [[package]]
 name = "dimmscope-cli"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "clap",
  "ctrlc",
@@ -1001,7 +1001,7 @@ dependencies = [
 
 [[package]]
 name = "dimmscope-cloud"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "dimmscope-core",
  "dimmscope-report",
@@ -1014,7 +1014,7 @@ dependencies = [
 
 [[package]]
 name = "dimmscope-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "num_cpus",
  "proptest",
@@ -1024,7 +1024,7 @@ dependencies = [
 
 [[package]]
 name = "dimmscope-distributed"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "dimmscope-core",
  "dimmscope-platform",
@@ -1036,7 +1036,7 @@ dependencies = [
 
 [[package]]
 name = "dimmscope-gui"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "dimmscope-adaptive",
  "dimmscope-core",
@@ -1049,7 +1049,7 @@ dependencies = [
 
 [[package]]
 name = "dimmscope-platform"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "dimmscope-core",
  "jiff",
@@ -1062,7 +1062,7 @@ dependencies = [
 
 [[package]]
 name = "dimmscope-plugins"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "dimmscope-core",
  "serde",
@@ -1072,7 +1072,7 @@ dependencies = [
 
 [[package]]
 name = "dimmscope-report"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "dimmscope-core",
  "dimmscope-platform",
