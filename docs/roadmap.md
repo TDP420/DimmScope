@@ -44,6 +44,5 @@
 - [ ] Sensor graph in the GUI
 - [ ] Networked multi-node mode on top of the serialisable `WorkerConfig` / `NodeResult`
 - [ ] Reference collector server for `dimmscope cloud`
-- [ ] macOS CI job (removed while GitHub-hosted macOS runners were unavailable)
 - [ ] Signed UEFI binary / Secure Boot support; QEMU+OVMF test in CI
 - [ ] Release packaging (GitHub releases with prebuilt binaries)

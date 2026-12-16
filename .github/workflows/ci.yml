@@ -19,8 +19,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # macOS is left out: GitHub-hosted macOS runners were never assigned
-        # (capacity), so the job was always cancelled.
+        # macOS is not tested or maintained by the project. Forks that need it
+        # can add macos-latest here.
         os: [ubuntu-latest, windows-latest]
     steps:
       - uses: actions/checkout@v5

@@ -103,6 +103,9 @@ result remembered across reboots.
 - Networked multi-node testing (the `distributed` command runs its workers in
   one process).
 - Sensors on Windows usually need vendor drivers or admin rights.
+- **macOS** builds from the same code but is not tested in CI or maintained
+  by the project. If you need it, you are welcome to test and fix it in a
+  fork or send a pull request.
 
 See [docs/roadmap.md](docs/roadmap.md).
 

@@ -23,6 +23,10 @@ cargo doc --no-deps
 
 or simply `make quality`.
 
+CI tests Linux and Windows only. macOS is not tested or maintained by the
+project; if you need it, add `macos-latest` to the `test` job's matrix in
+`.github/workflows/ci.yml` in your fork.
+
 Plain `cargo` commands use the workspace's `default-members`, which leave out
 the UEFI-only `dimmscope-boot` crate. Don't use `--workspace` for host builds.
 
