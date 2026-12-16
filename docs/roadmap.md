@@ -27,7 +27,7 @@
 - [x] UEFI application: all cores via MP Services, SMBIOS modules and
       address → module mapping, machine-check capture, bit fade, burn-in,
       report files on the boot drive, NVRAM last-run comparison
-- [x] CI on Linux, Windows and macOS, aarch64 cross-build, UEFI build, fuzzing, cargo-audit
+- [x] CI on Linux and Windows, aarch64 cross-build, UEFI build, fuzzing, cargo-audit
 
 ## Next
 
@@ -44,5 +44,6 @@
 - [ ] Sensor graph in the GUI
 - [ ] Networked multi-node mode on top of the serialisable `WorkerConfig` / `NodeResult`
 - [ ] Reference collector server for `dimmscope cloud`
+- [ ] macOS CI job (removed while GitHub-hosted macOS runners were unavailable)
 - [ ] Signed UEFI binary / Secure Boot support; QEMU+OVMF test in CI
 - [ ] Release packaging (GitHub releases with prebuilt binaries)
